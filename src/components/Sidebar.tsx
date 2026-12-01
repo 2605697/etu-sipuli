@@ -3,11 +3,11 @@ import Button from "react-bootstrap/Button"
 import Collapse from "react-bootstrap/Collapse"
 import Table from "react-bootstrap/Table"
 import Offcanvas from "react-bootstrap/Offcanvas"
-import LoginButton from "./LoginButton"
 import { usePlaces } from "../context/usePlaces"
+import LoginButton from "./LoginButton"
 
 function Sidebar() {
-  const { places, selectedPlace, selectPlace } = usePlaces()
+  const { places, selectedPlace, selectPlaceFromList } = usePlaces()
   const [show, setShow] = useState(false)
   return (
     <>
@@ -44,7 +44,7 @@ function Sidebar() {
                     key={p.ID}
                     className={open ? "table-active" : undefined}
                     style={{ cursor: "pointer" }}
-                    onClick={() => selectPlace(open ? null : p)}
+                    onClick={() => selectPlaceFromList(open ? null : p)}
                   >
                     <td>
                       <div className="d-flex justify-content-between align-items-center">
