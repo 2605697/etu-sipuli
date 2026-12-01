@@ -19,3 +19,16 @@ export interface IPlaceContext {
   selectPlaceFromList: (place: Place | null) => void
   zoomFromListRef: React.RefObject<boolean>
 }
+
+export type User = {
+  ID: number
+  Name: string
+  Token: string
+}
+
+export interface ILoginContext {
+  user: User | null
+  login: (name: string, password: string) => Promise<void>
+  register: (name: string, password: string) => Promise<void>
+  logout: () => void
+}

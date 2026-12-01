@@ -46,7 +46,7 @@ function Sidebar() {
                     style={{ cursor: "pointer" }}
                     onClick={() => selectPlaceFromList(open ? null : p)}
                   >
-                    <td>
+                    <td className={open ? "bg-primary text-white" : null}>
                       <div className="d-flex justify-content-between align-items-center">
                         {p.Name}
                         <i className={`bi bi-chevron-${open ? "up" : "down"}`} />
