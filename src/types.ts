@@ -16,4 +16,6 @@ export interface IPlaceContext {
 
   searchPlaces: (filters: PlaceFilters) => Promise<void>
   selectPlace: (place: Place | null) => void
+  selectPlaceFromList: (place: Place | null) => void
+  zoomFromListRef: React.RefObject<boolean>
 }
