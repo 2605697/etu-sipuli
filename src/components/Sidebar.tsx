@@ -1,5 +1,6 @@
 import { useState } from "react"
 import Button from "react-bootstrap/Button"
+import Collapse from "react-bootstrap/Collapse"
 import Table from "react-bootstrap/Table"
 import Offcanvas from "react-bootstrap/Offcanvas"
 import LoginButton from "./LoginButton"
@@ -36,15 +37,36 @@ function Sidebar() {
           <Table striped hover className="mb-0 user-select-none">
             <thead className="sticky-top"><tr><th>Name</th></tr></thead>
             <tbody>
-              {places.map(p => (
-                <tr
-                  key={p.ID}
-                  className={selectedPlace?.ID == p.ID ? "table-active" : undefined}
-                  onClick={() => selectPlace(p)}
-                >
-                  <td>{p.Name}</td>
-                </tr>
-              ))}
+              {places.map(p => {
+                const open = selectedPlace?.ID == p.ID
+                return (
+                  <tr
+                    key={p.ID}
+                    className={open ? "table-active" : undefined}
+                    style={{ cursor: "pointer" }}
+                    onClick={() => selectPlace(open ? null : p)}
+                  >
+                    <td>
+                      <div className="d-flex justify-content-between align-items-center">
+                        {p.Name}
+                        <i className={`bi bi-chevron-${open ? "up" : "down"}`} />
+                      </div>
+                      <Collapse in={open}>
+                        <div>
+                          <Table striped className="mb-0">
+                            <tbody>
+                              <tr><th>ID</th><td>{p.ID}</td></tr>
+                              <tr><th>User ID</th><td>{p.UserID}</td></tr>
+                              <tr><th>Latitude</th><td>{p.Latitude.toFixed(5)}</td></tr>
+                              <tr><th>Longitude</th><td>{p.Longitude.toFixed(5)}</td></tr>
+                            </tbody>
+                          </Table>
+                        </div>
+                      </Collapse>
+                    </td>
+                  </tr>
+                )
+              })}
             </tbody>
           </Table>
         </Offcanvas.Body>
