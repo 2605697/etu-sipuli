@@ -3,7 +3,8 @@ import "react-leaflet-cluster/dist/assets/MarkerCluster.css"
 import "react-leaflet-cluster/dist/assets/MarkerCluster.Default.css"
 
 import L from "leaflet"
-import { MapContainer, TileLayer, useMapEvents } from "react-leaflet"
+import { useEffect } from "react"
+import { MapContainer, TileLayer, useMap, useMapEvents } from "react-leaflet"
 import MarkerClusterGroup from "react-leaflet-cluster"
 
 import { usePlaces } from "../context/usePlaces"
@@ -14,8 +15,21 @@ function MapClickHandler({ onMapClick }: { onMapClick: (e: L.LeafletMouseEvent) 
   return null
 }
 
+function SelectedPlaceZoom({ selectedPlace, zoomFromListRef }: { selectedPlace: { Latitude: number; Longitude: number } | null; zoomFromListRef: React.RefObject<boolean> }) {
+  const map = useMap()
+
+  useEffect(() => {
+    if (selectedPlace && zoomFromListRef.current) {
+      map.flyTo([selectedPlace.Latitude, selectedPlace.Longitude], 17, { animate: true, duration: 1 })
+      zoomFromListRef.current = false
+    }
+  }, [selectedPlace, zoomFromListRef, map])
+
+  return null
+}
+
 function Map() {
-  const { places, selectedPlace, selectPlace } = usePlaces()
+  const { places, selectedPlace, selectPlace, zoomFromListRef } = usePlaces()
 
   return (
     <>
@@ -24,6 +38,7 @@ function Map() {
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
+        <SelectedPlaceZoom selectedPlace={selectedPlace} zoomFromListRef={zoomFromListRef} />
         <MapClickHandler onMapClick={() => selectPlace(null)} />
         <MarkerClusterGroup chunkedLoading maxClusterRadius={40} disableClusteringAtZoom={17} spiderfyOnMaxZoom={false}>
           {places.map(p => (

@@ -1,4 +1,4 @@
-import { type PropsWithChildren,useState } from "react"
+import { type PropsWithChildren, useRef, useState } from "react"
 
 import type { Place, PlaceFilters } from "../types"
 import { PlaceContext } from "./PlaceContext"
@@ -11,6 +11,7 @@ const fetchPlaces = async (filters: PlaceFilters | null = null): Promise<Place[]
 export function PlaceProvider({ children }: PropsWithChildren) {
   const [places, setPlaces] = useState<Place[]>([])
   const [selectedPlace, setSelectedPlace] = useState<Place | null>(null)
+  const zoomFromListRef = useRef(false)
 
   const searchPlaces = async (filters: PlaceFilters | null = null) => {
     const results = await fetchPlaces(filters)
@@ -23,6 +24,11 @@ export function PlaceProvider({ children }: PropsWithChildren) {
     setSelectedPlace(place)
   }
 
+  const selectPlaceFromList = (place: Place | null) => {
+    zoomFromListRef.current = true
+    setSelectedPlace(place)
+  }
+
   return (
     <PlaceContext.Provider
       value={{
@@ -30,6 +36,8 @@ export function PlaceProvider({ children }: PropsWithChildren) {
         selectedPlace,
         searchPlaces,
         selectPlace,
+        selectPlaceFromList,
+        zoomFromListRef,
       }}
     >
       {children}
