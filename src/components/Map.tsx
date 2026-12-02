@@ -36,8 +36,12 @@ function Map() {
     <>
       <MapContainer style={{ height: "100dvh" }} center={[62.59, 29.77]} zoom={13}>
         <TileLayer
-          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+          attribution={
+            "&copy; <a href='https://stadiamaps.com/attribution/'>Stadia Maps</a> "
+            + "&copy; <a href='https://stamen.com/'>Stamen Design</a> "
+            + "&copy; <a href='https://www.openstreetmap.org/copyright'>OpenStreetMap</a>"
+          }
+          url="https://tiles.stadiamaps.com/tiles/stamen_watercolor/{z}/{x}/{y}.jpg"
         />
         <SelectedPlaceZoom selectedPlace={selectedPlace} zoomFromListRef={zoomFromListRef} />
         <MapClickHandler onMapClick={() => selectPlace(null)} />
