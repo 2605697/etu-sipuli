@@ -3,19 +3,29 @@ import L from "leaflet"
 import { useEffect, useRef } from "react"
 import { Marker, Popup } from "react-leaflet"
 
+import blueIconUrl from "../assets/marker-icon.png"
 import redIconUrl from "../assets/marker-icon-2x-red.png"
 import shadowUrl from "../assets/marker-shadow.png"
 import type { Place } from "../types"
 
-const defaultIcon = new L.Icon.Default()
+const defaultIcon = new L.Icon({
+  iconUrl: blueIconUrl,
+  iconRetinaUrl: blueIconUrl,
+  shadowUrl: shadowUrl,
+  iconSize: [20, 33],
+  iconAnchor: [10, 33],
+  popupAnchor: [0, -25],
+  shadowSize: [33, 33]
+})
+
 const selectedIcon = new L.Icon({
   iconUrl: redIconUrl,
   iconRetinaUrl: redIconUrl,
   shadowUrl: shadowUrl,
-  iconSize: [25, 41],
-  iconAnchor: [12, 41],
-  popupAnchor: [1, -34],
-  shadowSize: [41, 41]
+  iconSize: [20, 33],
+  iconAnchor: [10, 33],
+  popupAnchor: [0, -25],
+  shadowSize: [33, 33]
 })
 
 interface PlaceMarkerProps {
@@ -32,18 +42,10 @@ export function PlaceMarker({ place, isSelected, onSelect, onDeselect }: PlaceMa
     const leafletMarker = markerRef.current
     if (leafletMarker?.setIcon)
       leafletMarker.setIcon(isSelected ? selectedIcon : defaultIcon)
-    if (leafletMarker)
-      if (isSelected)
-        leafletMarker.openPopup()
-      else leafletMarker.closePopup()
-
   }, [isSelected])
 
   const handleClick = () => {
-    if (isSelected)
-      markerRef.current?.openPopup()
-    else
-      onSelect(place)
+    onSelect(place)
   }
 
   return (

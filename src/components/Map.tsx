@@ -1,6 +1,7 @@
 import "leaflet/dist/leaflet.css"
 import "react-leaflet-cluster/dist/assets/MarkerCluster.css"
 import "react-leaflet-cluster/dist/assets/MarkerCluster.Default.css"
+import "../assets/marker-cluster-colors.css"
 
 import L from "leaflet"
 import { useEffect } from "react"

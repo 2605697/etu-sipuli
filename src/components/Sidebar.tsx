@@ -1,8 +1,9 @@
 import { useState } from "react"
 import Button from "react-bootstrap/Button"
 import Collapse from "react-bootstrap/Collapse"
-import Table from "react-bootstrap/Table"
 import Offcanvas from "react-bootstrap/Offcanvas"
+import Table from "react-bootstrap/Table"
+
 import { usePlaces } from "../context/usePlaces"
 import LoginButton from "./LoginButton"
 
