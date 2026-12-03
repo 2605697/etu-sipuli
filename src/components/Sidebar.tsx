@@ -1,3 +1,5 @@
+import "./sidebar.css"
+
 import { useState } from "react"
 import Button from "react-bootstrap/Button"
 import Collapse from "react-bootstrap/Collapse"
@@ -16,7 +18,7 @@ function Sidebar() {
         <LoginButton />
         <Button
           variant="light"
-          className="rounded-circle p-2 lh-1 fs-4"
+          className="p-2 lh-1 fs-5"
           onClick={() => setShow(true)}
         >
           <i className="bi bi-list" />
@@ -28,7 +30,7 @@ function Sidebar() {
           <Offcanvas.Title>Places</Offcanvas.Title>
           <Button
             variant="light"
-            className="rounded-circle p-2 lh-1 fs-4 ms-auto"
+            className="p-2 lh-1 fs-4 ms-auto"
             onClick={() => setShow(false)}
           >
             <i className="bi bi-x-lg" />
@@ -47,8 +49,8 @@ function Sidebar() {
                     style={{ cursor: "pointer" }}
                     onClick={() => selectPlaceFromList(open ? null : p)}
                   >
-                    <td className={open ? "bg-primary text-white" : undefined}>
-                      <div className="d-flex justify-content-between align-items-center">
+                    <td className={open ? "bg-primary" : undefined}>
+                      <div className={`d-flex justify-content-between align-items-center${open ? " text-white" : ""}`}>
                         {p.Name}
                         <i className={`bi bi-chevron-${open ? "up" : "down"}`} />
                       </div>
