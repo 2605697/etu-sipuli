@@ -5,10 +5,11 @@ import "../assets/marker-cluster-colors.css"
 
 import L from "leaflet"
 import { useEffect } from "react"
-import { MapContainer, TileLayer, useMap, useMapEvents } from "react-leaflet"
+import { MapContainer, useMap, useMapEvents } from "react-leaflet"
 import MarkerClusterGroup from "react-leaflet-cluster"
 
 import { usePlaces } from "../context/usePlaces"
+import { FallbackTileLayer } from "./FallbackTileLayer"
 import { PlaceMarker } from "./PlaceMarker"
 
 function MapClickHandler({ onMapClick }: { onMapClick: (e: L.LeafletMouseEvent) => void }) {
@@ -35,13 +36,15 @@ function Map() {
   return (
     <>
       <MapContainer style={{ height: "100dvh" }} center={[62.59, 29.77]} zoom={13}>
-        <TileLayer
+        <FallbackTileLayer
           attribution={
             "&copy; <a href='https://stadiamaps.com/attribution/'>Stadia Maps</a> "
             + "&copy; <a href='https://stamen.com/'>Stamen Design</a> "
             + "&copy; <a href='https://www.openstreetmap.org/copyright'>OpenStreetMap</a>"
           }
           url="https://tiles.stadiamaps.com/tiles/stamen_watercolor/{z}/{x}/{y}.jpg"
+          maxNativeZoom={16}
+          altUrl="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
         <SelectedPlaceZoom selectedPlace={selectedPlace} zoomFromListRef={zoomFromListRef} />
         <MapClickHandler onMapClick={() => selectPlace(null)} />
