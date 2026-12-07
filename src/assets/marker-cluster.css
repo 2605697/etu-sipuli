@@ -1,0 +1,51 @@
+/* hand-drawn cluster markers, matching the drawn map pins */
+.marker-cluster {
+  background: transparent !important;
+}
+
+.marker-cluster div {
+  box-sizing: border-box;
+  width: 34px;
+  height: 34px;
+  margin: 3px;
+  border: 2.5px solid #1c1a16;
+  border-radius: 54% 46% 57% 43% / 48% 55% 45% 52%;
+  box-shadow: 2px 2px 0 rgb(28 26 22 / 35%);
+  color: #1c1a16;
+  font-family: inherit;
+  font-size: 12px;
+  text-align: center;
+  rotate: -3deg;
+}
+
+.marker-cluster span {
+  line-height: 29px;
+}
+
+/* no two blobs are drawn the same way */
+.marker-cluster:nth-child(3n) div {
+  border-radius: 46% 54% 41% 59% / 57% 44% 56% 43%;
+  rotate: 5deg;
+}
+
+.marker-cluster:nth-child(3n + 1) div {
+  border-radius: 59% 41% 52% 48% / 43% 57% 43% 57%;
+  rotate: -6deg;
+}
+
+.marker-cluster:nth-child(4n) div {
+  border-radius: 41% 59% 58% 42% / 51% 41% 59% 49%;
+  rotate: 2deg;
+}
+
+.marker-cluster-small div {
+  background-color: #f8d3e4;
+}
+
+.marker-cluster-medium div {
+  background-color: #efb3d0;
+}
+
+.marker-cluster-large div {
+  background-color: #dfb0ee;
+}
