@@ -1,6 +1,6 @@
 import "./sidebar.css"
 
-import { useState } from "react"
+import { useRef, useState } from "react"
 import Button from "react-bootstrap/Button"
 import Collapse from "react-bootstrap/Collapse"
 import Offcanvas from "react-bootstrap/Offcanvas"
@@ -12,6 +12,14 @@ import LoginButton from "./LoginButton"
 function Sidebar() {
   const { places, selectedPlace, selectPlaceFromList } = usePlaces()
   const [show, setShow] = useState(false)
+  const sidebarRef = useRef<HTMLDivElement>(null)
+
+  const onEnterSidebar = () => {
+    if (!selectedPlace) return
+    // make sure the selected place is always visible when opening sidebar
+    sidebarRef.current.querySelector(`[data-place-id="${selectedPlace.ID}"]`).scrollIntoView({ block: "center" })
+  }
+
   return (
     <>
       <div className="position-absolute top-0 end-0 p-3 d-flex align-items-center gap-2" style={{ zIndex: 1000 }}>
@@ -25,7 +33,7 @@ function Sidebar() {
         </Button>
       </div>
 
-      <Offcanvas show={show} onHide={() => setShow(false)} placement="end">
+      <Offcanvas show={show} onHide={() => setShow(false)} onEnter={onEnterSidebar} placement="end">
         <Offcanvas.Header className="p-3">
           <Offcanvas.Title>Places</Offcanvas.Title>
           <Button
@@ -36,7 +44,7 @@ function Sidebar() {
             <i className="bi bi-x-lg" />
           </Button>
         </Offcanvas.Header>
-        <Offcanvas.Body className="pt-0 overflow-auto">
+        <Offcanvas.Body ref={sidebarRef} className="pt-0 overflow-auto">
           <Table striped hover className="mb-0 user-select-none">
             <thead className="sticky-top"><tr><th>Name</th></tr></thead>
             <tbody>
@@ -45,6 +53,7 @@ function Sidebar() {
                 return (
                   <tr
                     key={p.ID}
+                    data-place-id={p.ID}
                     className={open ? "table-active" : undefined}
                     style={{ cursor: "pointer" }}
                     onClick={() => selectPlaceFromList(open ? null : p)}
