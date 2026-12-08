@@ -1,10 +1,9 @@
 import { type PropsWithChildren, useRef, useState } from "react"
 
-import type { Place, PlaceFilters } from "../types"
+import type { Place } from "../types"
 import { PlaceContext } from "./PlaceContext"
 
-const fetchPlaces = async (filters: PlaceFilters | null = null): Promise<Place[]> => {
-  if (filters) { console.log("implement filters") }
+const fetchPlaces = async (): Promise<Place[]> => {
   return await (await fetch(import.meta.env.VITE_SERVER_URL + "/api/places")).json()
 }
 
@@ -13,8 +12,8 @@ export function PlaceProvider({ children }: PropsWithChildren) {
   const [selectedPlace, setSelectedPlace] = useState<Place | null>(null)
   const zoomFromListRef = useRef(false)
 
-  const searchPlaces = async (filters: PlaceFilters | null = null) => {
-    const results = await fetchPlaces(filters)
+  const searchPlaces = async () => {
+    const results = await fetchPlaces()
     setPlaces(results)
   }
 
