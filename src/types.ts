@@ -6,15 +6,11 @@ export type Place = {
   Longitude: number
 }
 
-export type PlaceFilters = {
-  distance?: number
-}
-
 export interface IPlaceContext {
   places: Place[]
   selectedPlace: Place | null
 
-  searchPlaces: (filters: PlaceFilters) => Promise<void>
+  searchPlaces: () => Promise<void>
   selectPlace: (place: Place | null) => void
   selectPlaceFromList: (place: Place | null) => void
   zoomFromListRef: React.RefObject<boolean>
