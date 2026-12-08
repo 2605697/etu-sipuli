@@ -46,7 +46,6 @@ function Sidebar() {
         </Offcanvas.Header>
         <Offcanvas.Body ref={sidebarRef} className="pt-0 overflow-auto">
           <Table striped hover className="mb-0 user-select-none">
-            <thead className="sticky-top"><tr><th>Name</th></tr></thead>
             <tbody>
               {places.map(p => {
                 const open = selectedPlace?.ID == p.ID
