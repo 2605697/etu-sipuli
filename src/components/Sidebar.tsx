@@ -17,7 +17,7 @@ function Sidebar() {
   const onEnterSidebar = () => {
     if (!selectedPlace) return
     // make sure the selected place is always visible when opening sidebar
-    sidebarRef.current.querySelector(`[data-place-id="${selectedPlace.ID}"]`).scrollIntoView({ block: "center" })
+    sidebarRef.current?.querySelector(`[data-place-id="${selectedPlace.ID}"]`)?.scrollIntoView({ block: "center" })
   }
 
   return (
